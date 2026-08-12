@@ -65,22 +65,6 @@
                         Log in
                     </button>
                 </form>
-
-                @if (config('app.demo_login_enabled', true))
-                    <div class="my-6 flex items-center gap-3 text-xs font-medium uppercase tracking-wide text-slate-400">
-                        <span class="h-px flex-1 bg-slate-200"></span>
-                        or
-                        <span class="h-px flex-1 bg-slate-200"></span>
-                    </div>
-
-                    <form method="POST" action="{{ route('login.demo') }}">
-                        @csrf
-                        <button type="submit"
-                                class="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50">
-                            Try the demo
-                        </button>
-                    </form>
-                @endif
             </div>
         </div>
     </div>

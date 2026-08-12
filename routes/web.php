@@ -10,14 +10,6 @@ use Illuminate\Support\Facades\Route;
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
     Route::post('/login', [AuthController::class, 'login'])->name('login.attempt');
-
-    // Demo login: only exposed when app.demo_login_enabled is true
-    // (defaults to true; set to false in production via config/app.php or .env)
-    if (config('app.demo_login_enabled', true)) {
-        Route::post('/login/demo', [AuthController::class, 'demoLogin'])
-            ->middleware('throttle:20,1') // basic abuse guard on the demo button
-            ->name('login.demo');
-    }
 });
 
 Route::post('/logout', [AuthController::class, 'logout'])

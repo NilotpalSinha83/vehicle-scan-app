@@ -84,8 +84,6 @@ return [
 
     'faker_locale' => env('APP_FAKER_LOCALE', 'en_US'),
 
-    'demo_login_enabled' => env('DEMO_LOGIN_ENABLED', true),
-
 
     /*
     |--------------------------------------------------------------------------

@@ -13,8 +13,7 @@ class EnsureUserIsAllowed
      * Blocks access for authenticated users whose account has not been
      * marked is_allowed = true. This is what makes the app
      * "only selected users can see and upload" instead of open to
-     * anyone who happens to register or click demo login repeatedly
-     * under different emails.
+     * anyone who happens to register.
      */
     public function handle(Request $request, Closure $next): Response
     {

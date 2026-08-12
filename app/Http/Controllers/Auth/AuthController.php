@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
-use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -29,24 +28,6 @@ class AuthController extends Controller
                 ->onlyInput('email');
         }
 
-        $request->session()->regenerate();
-
-        return redirect()->intended(route('vehicle-scans.index'));
-    }
-
-    public function demoLogin(Request $request): RedirectResponse
-    {
-        abort_unless(config('app.demo_login_enabled', true), 404);
-
-        // Log in as the first allow-listed user so reviewers can try the
-        // app without needing real credentials. See AllowedUsersSeeder.
-        $demoUser = User::where('is_allowed', true)->oldest('id')->first();
-
-        if (! $demoUser) {
-            return back()->withErrors(['email' => 'Demo login is not available right now.']);
-        }
-
-        Auth::login($demoUser);
         $request->session()->regenerate();
 
         return redirect()->intended(route('vehicle-scans.index'));

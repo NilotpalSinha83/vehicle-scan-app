@@ -18,9 +18,7 @@ scoped to the user who uploaded it.
 
 The app is not open registration — only accounts explicitly listed in
 [`database/seeders/AllowedUsersSeeder.php`](database/seeders/AllowedUsersSeeder.php) can sign in
-and use it (enforced by the `EnsureUserIsAllowed` middleware). A "Try the demo" button on the
-login page (toggle via `DEMO_LOGIN_ENABLED`) lets reviewers sign in as the first allow-listed user
-without needing credentials.
+and use it (enforced by the `EnsureUserIsAllowed` middleware).
 
 ## Requirements
 
@@ -56,7 +54,6 @@ without needing credentials.
      Mismatches here cause uploaded images and other generated links to point at the wrong host.
    - `OPENAI_API_KEY` — required for plate extraction to work.
    - `OPENAI_DAILY_LIMIT` — app-wide cap on scans processed per day (defaults to 20).
-   - `DEMO_LOGIN_ENABLED` — set to `false` to hide the demo login button.
 
 5. **Run migrations**
    ```bash
@@ -79,8 +76,7 @@ without needing credentials.
    ```bash
    php artisan serve
    ```
-   Visit the login page (e.g. `http://127.0.0.1:8000/login`) and sign in with a seeded account,
-   or click **Try the demo**.
+   Visit the login page (e.g. `http://127.0.0.1:8000/login`) and sign in with a seeded account.
 
 ## Everyday development
 

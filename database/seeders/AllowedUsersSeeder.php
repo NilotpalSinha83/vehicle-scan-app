@@ -9,10 +9,9 @@ use Illuminate\Support\Facades\Hash;
 class AllowedUsersSeeder extends Seeder
 {
     /**
-     * Edit this list to control exactly who can log in with a real
-     * account and access the app. Anyone not in this list (and not
-     * using the demo login) will be blocked by the EnsureUserIsAllowed
-     * middleware even if they successfully register.
+     * Edit this list to control exactly who can log in and access the
+     * app. Anyone not in this list will be blocked by the
+     * EnsureUserIsAllowed middleware even if they successfully register.
      */
     protected array $allowedUsers = [
         [

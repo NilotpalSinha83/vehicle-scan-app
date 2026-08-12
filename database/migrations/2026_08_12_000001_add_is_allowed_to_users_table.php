@@ -10,7 +10,6 @@ return new class extends Migration
     {
         Schema::table('users', function (Blueprint $table) {
             // Only users with is_allowed = true can access the app.
-            // Demo user is auto-allowed when created via demo login.
             $table->boolean('is_allowed')->default(false)->after('email');
         });
     }
